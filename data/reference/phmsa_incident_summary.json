@@ -7,10 +7,11 @@
     "original_url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip",
     "retrieved_from": "https://web.archive.org/web/20260508063624id_/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip",
     "wayback_timestamp": "20260508063624",
-    "retrieved_on": "2026-11-08",
+    "retrieved_on": "2026-12-15",
+    "zip_sha256": "91fd89df4ecc575a3f4be9ad8fbd08108e08e08d741dd9c0e47dbb7ed4a26822",
     "datafile_as_of": "2026-04-30",
     "license": "U.S. Government work, public domain",
-    "retrieval_note": "phmsa.dot.gov returned HTTP 403 from the build network. The zip is the Internet Archive copy of that official file.",
+    "retrieval_note": "phmsa.dot.gov returned HTTP 403 from this network. Downloaded the Internet Archive snapshot 20260508063624 of the same official file.",
     "deduplication": "One row per REPORT_NUMBER, keeping the highest SUPPLEMENTAL_NUMBER.",
     "scope": "Hazardous-liquid pipeline accidents reported to PHMSA. Not refinery or petrochemical fixed-equipment inspection data, and not an API RP 581 generic failure frequency."
   },
@@ -148,5 +149,5 @@
       "share": 0.04161
     }
   ],
-  "content_sha256": "5d04c05cebe7154e0043afdf60f7415f7cce400d64c83e58545adda372d413dc"
+  "content_sha256": "6a910eddf49ae6f14c584707549802f09b22c52166728f3f37c3cf0a23329958"
 }

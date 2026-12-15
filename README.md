@@ -411,3 +411,19 @@ The standard baseline lists API RP 580/581/571 editions centrally, but every
 current damage-mechanism module remains `internal_screening`; no module has
 signed-off reference cases. The system therefore labels its results as
 internal screening and makes no API-conformance claim.
+
+## Maturity level 5 evidence
+
+Validated prototype on **real public** PHMSA hazardous-liquid flagged incidents
+(U.S. government public-domain data). This is **not** an API RP 580/581
+conforming calculator and is **not** a plant deployment.
+
+| Item | Detail |
+| :--- | :--- |
+| Data | PHMSA Pipeline Incident Flagged Files (`hl2010toPresent.xlsx`), deduplicated; licence public domain |
+| Download / checksum | `make download-data` → `data/raw/phmsa_download_manifest.json` (URL, SHA-256, date). Official host may 403; Wayback snapshot of the same URL is used |
+| Reproduce | **`make maturity5`** (download → ingest → held-out study + laboratory loop → `results/results.json` + figures) |
+| Headline metrics (from `results/results.json`) | Held-out (≥2020) illustrative risk-matrix ROC-AUC ≈ **0.708** (95% CI ≈ 0.68–0.73) vs random ≈ 0.51; top-20% SIGNIFICANT enrichment ≈ **1.64×** base; external ≥2024 AUC ≈ **0.683**; replay match rate **1.0**; API 581 conformance claimed: **false** |
+| Figures | `figures/fig1_risk_level_enrichment.png`, `fig2_baseline_auc.png`, `fig3_yearly_significant.png` |
+| Limits | Pipeline accidents ≠ plant thickness history; enrichment ≠ inspection-interval authority; siblings `piperisk` / `corrosion-60ta` / `iran-yasa` use different tasks |
+| Docs | [`docs/MATURITY_LEVEL_5.md`](./docs/MATURITY_LEVEL_5.md) |

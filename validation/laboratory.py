@@ -1,4 +1,4 @@
-"""Integrated laboratory checks for the TRL 5 screening loop."""
+"""Integrated laboratory checks for the maturity level 5 screening loop."""
 
 from __future__ import annotations
 
@@ -123,7 +123,7 @@ def run_criteria() -> dict:
 def _workflow(client: TestClient) -> list[dict]:
     criteria = []
     equipment = client.post("/equipment", json={
-        "tag_number": "PL-TRL5",
+        "tag_number": "PL-ML5",
         "plant_unit": "Laboratory unit",
         "equipment_type": "piping",
     })
@@ -264,7 +264,7 @@ def _workflow(client: TestClient) -> list[dict]:
         "Dashboard shows the laboratory asset and the PHMSA context",
         (
             dashboard.status_code == 200
-            and "PL-TRL5" in page
+            and "PL-ML5" in page
             and 'data-reference="phmsa"' in page
             and "PHMSA hazardous-liquid accidents" in page
             and "Corrosion cause" in page
@@ -289,7 +289,7 @@ def _workflow(client: TestClient) -> list[dict]:
 
 def render_report(report: dict) -> str:
     lines = [
-        "# TRL 5 validation report",
+        "# Maturity level 5 laboratory validation report",
         "",
         f"Generated {report['generated_at']}.",
         "",

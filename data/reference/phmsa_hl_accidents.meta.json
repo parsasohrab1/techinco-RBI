@@ -1,0 +1,17 @@
+{
+  "path": "phmsa_hl_accidents.jsonl",
+  "rows": 5912,
+  "sha256": "45743494671f73f280583ce361f46fd25a4cbd2a1c72261e1a0d837da5206855",
+  "columns": [
+    "cause",
+    "commodity",
+    "cost_current_usd",
+    "fatalities",
+    "injuries",
+    "item_involved",
+    "release_bbl",
+    "serious",
+    "significant",
+    "year"
+  ]
+}
