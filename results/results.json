@@ -1,0 +1,211 @@
+{
+  "product": "techinco-rbi",
+  "maturity_level": 5,
+  "claim": "Maturity level 5 \u2014 validated prototype of an auditable RBI software screening workflow on real public PHMSA hazardous-liquid incident records, with temporal held-out enrichment metrics, baselines, bootstrap uncertainty, data-quality gates, and deterministic replay. Train-year empirical bins feed an illustrative risk matrix. Not API RP 580/581 conforming. Not plant deployment.",
+  "differentiation": {
+    "piperisk": "Not an ML SIGNIFICANT classifier; risk-matrix + audit/quality gates.",
+    "corrosion-60ta": "Not remaining-life / corrosion-rate inspection prioritization.",
+    "iran-yasa": "Not inspection-plan ranking; focuses on screening software auditability."
+  },
+  "dataset": {
+    "name": "PHMSA Pipeline Incident Flagged Files \u2014 hazardous liquid 2010\u2013present",
+    "license": "U.S. Government work, public domain",
+    "original_url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip",
+    "retrieved_from": "https://web.archive.org/web/20260508063624id_/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip",
+    "retrieved_on": "2026-12-21",
+    "datafile_as_of": "2026-04-30",
+    "zip_sha256": "91fd89df4ecc575a3f4be9ad8fbd08108e08e08d741dd9c0e47dbb7ed4a26822",
+    "summary_content_sha256": "23124e58b7d777dc243501c6b3936d06180720f25942d80a7e8722f66b32616d",
+    "n_accidents_deduplicated": 5912,
+    "n_accepted_after_quality_gate": 5912,
+    "n_blocked_missing_provenance": 0,
+    "year_min": 2010,
+    "year_max": 2026,
+    "significant_count": 2355,
+    "yearly_significant_rate": {
+      "2010": 0.3514285714285714,
+      "2011": 0.40406976744186046,
+      "2012": 0.3651226158038147,
+      "2013": 0.415,
+      "2014": 0.3384615384615385,
+      "2015": 0.3934782608695652,
+      "2016": 0.42142857142857143,
+      "2017": 0.3855421686746988,
+      "2018": 0.3728395061728395,
+      "2019": 0.3932291666666667,
+      "2020": 0.4006024096385542,
+      "2021": 0.41210374639769454,
+      "2022": 0.43728813559322033,
+      "2023": 0.45484949832775917,
+      "2024": 0.41114982578397213,
+      "2025": 0.4666666666666667,
+      "2026": 0.4146341463414634
+    },
+    "inputs_exclude_release_and_cost": true,
+    "outcome_label": "PHMSA SIGNIFICANT flag (inputs exclude release/cost fields)"
+  },
+  "priors": {
+    "fit_on": "accepted accidents with year <= 2019",
+    "n_train": 4000,
+    "train_positive_rate": 0.384,
+    "method": "Cause SIGNIFICANT rates \u2192 5 POF bins; mean(commodity, item) rates \u2192 5 COF bins; 5\u00d75 risk matrix levels"
+  },
+  "held_out": {
+    "train_years": "<= 2019",
+    "test_years": ">= 2020",
+    "n_train": 4000,
+    "n_test": 1912,
+    "test_positive_rate": 0.428347280334728,
+    "by_risk_level": {
+      "Low": {
+        "n": 926,
+        "significant": 241,
+        "significant_rate": 0.2602591792656587
+      },
+      "Medium": {
+        "n": 303,
+        "significant": 168,
+        "significant_rate": 0.5544554455445545
+      },
+      "High": {
+        "n": 407,
+        "significant": 192,
+        "significant_rate": 0.47174447174447176
+      },
+      "Critical": {
+        "n": 276,
+        "significant": 218,
+        "significant_rate": 0.7898550724637681
+      }
+    },
+    "baselines": {
+      "illustrative_rbi_matrix": {
+        "roc_auc": {
+          "point": 0.7079863310421407,
+          "ci95_low": 0.6820549202434644,
+          "ci95_high": 0.7316312136139722
+        },
+        "spearman_vs_label": 0.3570783252948021,
+        "enrichment_top20": {
+          "top_frac": 0.2,
+          "k": 382,
+          "top_positive_rate": 0.7015706806282722,
+          "bottom_positive_rate": 0.19633507853403143,
+          "base_positive_rate": 0.428347280334728,
+          "enrichment_vs_base": 1.6378548734569676,
+          "top_vs_bottom_ratio": 3.573333333333333
+        }
+      },
+      "train_cause_significant_prior": {
+        "roc_auc": {
+          "point": 0.6298925228476921,
+          "ci95_low": 0.6046422133780697,
+          "ci95_high": 0.6519761373783424
+        },
+        "spearman_vs_label": 0.23462725829555323,
+        "enrichment_top20": {
+          "top_frac": 0.2,
+          "k": 382,
+          "top_positive_rate": 0.6178010471204188,
+          "bottom_positive_rate": 0.3324607329842932,
+          "base_positive_rate": 0.428347280334728,
+          "enrichment_vs_base": 1.4422901124471805,
+          "top_vs_bottom_ratio": 1.858267716535433
+        }
+      },
+      "train_commodity_significant_prior": {
+        "roc_auc": {
+          "point": 0.6346715193924709,
+          "ci95_low": 0.6014151365875504,
+          "ci95_high": 0.6491459893309842
+        },
+        "spearman_vs_label": 0.2369609753167916,
+        "enrichment_top20": {
+          "top_frac": 0.2,
+          "k": 382,
+          "top_positive_rate": 0.6570680628272252,
+          "bottom_positive_rate": 0.34554973821989526,
+          "base_positive_rate": 0.428347280334728,
+          "enrichment_vs_base": 1.5339610941705184,
+          "top_vs_bottom_ratio": 1.9015151515151518
+        }
+      },
+      "random_score": {
+        "roc_auc": {
+          "point": 0.4969016954378345,
+          "ci95_low": 0.4696944720124252,
+          "ci95_high": 0.5195636629695528
+        },
+        "spearman_vs_label": -0.005311032179850643,
+        "enrichment_top20": {
+          "top_frac": 0.2,
+          "k": 382,
+          "top_positive_rate": 0.44502617801047123,
+          "bottom_positive_rate": 0.4424083769633508,
+          "base_positive_rate": 0.428347280334728,
+          "enrichment_vs_base": 1.0389377928644945,
+          "top_vs_bottom_ratio": 1.0059171597633136
+        }
+      }
+    },
+    "corrosion_subset": {
+      "n": 477,
+      "positive_rate": 0.469601677148847,
+      "roc_auc": {
+        "point": 0.601761010728402,
+        "ci95_low": 0.5615414448401086,
+        "ci95_high": 0.6693349753694581
+      },
+      "enrichment_top20": {
+        "top_frac": 0.2,
+        "k": 95,
+        "top_positive_rate": 0.6842105263157895,
+        "bottom_positive_rate": 0.3368421052631579,
+        "base_positive_rate": 0.469601677148847,
+        "enrichment_vs_base": 1.457001879699248,
+        "top_vs_bottom_ratio": 2.03125
+      },
+      "note": "Corrosion-cause subset only; still an illustrative screen, not a corrosion remaining-life model (see corrosion-60ta sibling)."
+    },
+    "external_recent_years": {
+      "years": ">= 2024",
+      "n": 639,
+      "positive_rate": 0.4350547730829421,
+      "roc_auc": {
+        "point": 0.6830945216126268,
+        "ci95_low": 0.6339357268793075,
+        "ci95_high": 0.7270636769176109
+      },
+      "enrichment_top20": {
+        "top_frac": 0.2,
+        "k": 128,
+        "top_positive_rate": 0.6484375,
+        "bottom_positive_rate": 0.234375,
+        "base_positive_rate": 0.4350547730829421,
+        "enrichment_vs_base": 1.4904732464028776,
+        "top_vs_bottom_ratio": 2.7666666666666666
+      }
+    }
+  },
+  "software_integrity": {
+    "quality_gate_block_rate": 0.0,
+    "replay_checks": 500,
+    "replay_mismatches": 0,
+    "replay_match_rate": 1.0,
+    "compliance_status_on_accepted": "internal_screening",
+    "api_581_conformance_claimed": false
+  },
+  "limits": [
+    "Illustrative POF/COF bins are not API 581 generic frequencies or consequence models.",
+    "PHMSA pipeline accidents are not fixed-equipment thickness histories from a process plant.",
+    "Held-out enrichment is not evidence for inspection-interval setting or plant deployment.",
+    "SIGNIFICANT is a regulatory flag; screening does not replace integrity-management programs."
+  ],
+  "generated_at_utc": "2026-12-21T11:52:43.723326+00:00",
+  "seed": 7,
+  "figures": [
+    "figures/fig1_risk_level_enrichment.png",
+    "figures/fig2_baseline_auc.png",
+    "figures/fig3_yearly_significant.png"
+  ]
+}

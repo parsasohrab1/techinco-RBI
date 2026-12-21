@@ -19,9 +19,11 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
 ZIP_PATH = ROOT / "data" / "raw" / "PHMSA_Pipeline_Safety_Flagged_Incidents.zip"
+MANIFEST_PATH = ROOT / "data" / "raw" / "phmsa_download_manifest.json"
 WORKBOOK_NAME = "hl2010toPresent.xlsx"
 SHEET_NAME = "hl2010toPresent"
 SUMMARY_PATH = ROOT / "data" / "reference" / "phmsa_incident_summary.json"
+ACCIDENTS_PATH = ROOT / "data" / "reference" / "phmsa_hl_accidents.jsonl"
 
 ORIGINAL_URL = (
     "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/"
@@ -31,6 +33,12 @@ WAYBACK_TIMESTAMP = "20260508063624"
 RETRIEVED_FROM = (
     f"https://web.archive.org/web/{WAYBACK_TIMESTAMP}id_/{ORIGINAL_URL}"
 )
+
+
+def _load_manifest() -> dict:
+    if not MANIFEST_PATH.exists():
+        return {}
+    return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
 COLUMNS = (
     "DATAFILE_AS_OF",
@@ -168,6 +176,7 @@ def build_summary(accidents: list[dict], datafile_as_of: str | None) -> dict:
     total = len(accidents)
     if total == 0:
         raise SystemExit("No hazardous-liquid accidents were read.")
+    manifest = _load_manifest()
     causes = Counter(item["cause"] for item in accidents)
     corrosion_count = sum(
         count for label, count in causes.items() if "CORROSION" in label.upper()
@@ -188,14 +197,21 @@ def build_summary(accidents: list[dict], datafile_as_of: str | None) -> dict:
             "file": WORKBOOK_NAME,
             "sheet": SHEET_NAME,
             "original_url": ORIGINAL_URL,
-            "retrieved_from": RETRIEVED_FROM,
-            "wayback_timestamp": WAYBACK_TIMESTAMP,
-            "retrieved_on": "2026-11-08",
+            "retrieved_from": manifest.get("retrieved_from", RETRIEVED_FROM),
+            "wayback_timestamp": manifest.get("wayback_timestamp", WAYBACK_TIMESTAMP),
+            "retrieved_on": manifest.get(
+                "retrieved_on_asia_tehran",
+                manifest.get("retrieved_on_utc", date.today().isoformat()),
+            ),
+            "zip_sha256": manifest.get("sha256"),
             "datafile_as_of": datafile_as_of,
             "license": "U.S. Government work, public domain",
-            "retrieval_note": (
-                "phmsa.dot.gov returned HTTP 403 from the build network. "
-                "The zip is the Internet Archive copy of that official file."
+            "retrieval_note": manifest.get(
+                "retrieval_note",
+                (
+                    "phmsa.dot.gov returned HTTP 403 from the build network. "
+                    "The zip is the Internet Archive copy of that official file."
+                ),
             ),
             "deduplication": (
                 "One row per REPORT_NUMBER, keeping the highest SUPPLEMENTAL_NUMBER."
@@ -255,11 +271,29 @@ def main() -> None:
     summary = build_summary(accidents, datafile_as_of)
     SUMMARY_PATH.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY_PATH.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    ACCIDENTS_PATH.write_text(
+        "".join(json.dumps(item, sort_keys=True) + "\n" for item in accidents),
+        encoding="utf-8",
+    )
+    accidents_digest = hashlib.sha256(
+        ACCIDENTS_PATH.read_bytes()
+    ).hexdigest()
+    sidecar = {
+        "path": ACCIDENTS_PATH.name,
+        "rows": len(accidents),
+        "sha256": accidents_digest,
+        "columns": sorted(accidents[0].keys()) if accidents else [],
+    }
+    (SUMMARY_PATH.parent / "phmsa_hl_accidents.meta.json").write_text(
+        json.dumps(sidecar, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(
         f"Wrote {SUMMARY_PATH} accidents={summary['accident_count']} "
         f"years={summary['year_min']}-{summary['year_max']} "
         f"corrosion_share={summary['corrosion_share']}"
     )
+    print(f"Wrote {ACCIDENTS_PATH} rows={len(accidents)} sha256={accidents_digest}")
 
 
 if __name__ == "__main__":
