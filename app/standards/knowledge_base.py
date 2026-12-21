@@ -128,7 +128,7 @@ class StandardsKnowledgeBase:
         ),
         TraceabilityEntry(
             "Product",
-            "TRL 5",
+            "maturity level 5",
             "Laboratory inspection feedback",
             "Mock CMMS completion writes an unreviewed inspection",
             "Laboratory loop implemented",
@@ -137,7 +137,7 @@ class StandardsKnowledgeBase:
         ),
         TraceabilityEntry(
             "Product",
-            "TRL 5",
+            "maturity level 5",
             "External accident context",
             "PHMSA hazardous-liquid flagged-incident summary",
             "Reference data loaded",

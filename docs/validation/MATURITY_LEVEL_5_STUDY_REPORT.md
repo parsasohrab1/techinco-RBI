@@ -1,6 +1,6 @@
 # Maturity level 5 screening study report
 
-Generated 2026-12-15T06:56:15.071778+00:00.
+Generated 2026-12-21T11:50:02.538503+00:00.
 
 Maturity level 5 — validated prototype of an auditable RBI software screening workflow on real public PHMSA hazardous-liquid incident records, with temporal held-out enrichment metrics, baselines, bootstrap uncertainty, data-quality gates, and deterministic replay. Train-year empirical bins feed an illustrative risk matrix. Not API RP 580/581 conforming. Not plant deployment.
 
